@@ -1,5 +1,6 @@
 import { sound } from '@anaarsonist/ruido/react'
 import { siteConfig } from '../data/siteConfig'
+import { LocationWithJakarta } from './JakartaTime'
 import { RollText } from './RollText'
 
 export function Footer() {
@@ -23,7 +24,9 @@ export function Footer() {
           <RollText text={siteConfig.linkedin} />
         </a>
         <p className="footer-label footer-label-spaced">Location</p>
-        <p className="footer-value">{siteConfig.location}</p>
+        <p className="footer-value">
+          <LocationWithJakarta />
+        </p>
       </div>
     </footer>
   )

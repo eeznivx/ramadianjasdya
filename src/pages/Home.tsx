@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
+import { JakartaTime } from '../components/JakartaTime'
 import { MorphTitle } from '../components/MorphTitle'
 import { RollText } from '../components/RollText'
 import { Signature } from '../components/Signature'
@@ -27,6 +28,9 @@ export function Home() {
         <div className="hero-identity">
           <Signature />
           <p className="hero-full-name">{siteConfig.name}</p>
+          <p className="hero-place">
+            Based in <JakartaTime />, Indonesia
+          </p>
         </div>
         <MorphTitle text={desktopTitle} />
       </div>
@@ -34,6 +38,9 @@ export function Home() {
         <div className="hero-identity">
           <Signature />
           <p className="hero-full-name">{siteConfig.name}</p>
+          <p className="hero-place">
+            Based in <JakartaTime />, Indonesia
+          </p>
         </div>
         <MorphTitle text={mobileTitle} />
       </div>

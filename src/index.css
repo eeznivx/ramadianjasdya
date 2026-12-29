@@ -257,7 +257,7 @@ iframe {
   top: 4px;
   left: 16px;
   right: 16px;
-  height: 248px;
+  height: 268px;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -272,6 +272,7 @@ iframe {
   align-items: center;
   gap: 2px;
   margin-bottom: -8px;
+  pointer-events: auto;
 }
 
 .signature {
@@ -297,6 +298,122 @@ iframe {
   letter-spacing: -0.28px;
   line-height: 18px;
   color: var(--fg);
+}
+
+.hero-place {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.26px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.jakarta-time {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.footer-value .jakarta-time,
+.contact-value .jakarta-time {
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.jakarta-popover {
+  position: fixed;
+  z-index: 60;
+  animation: jakarta-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jakarta-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.jakarta-clock {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--fg);
+  stroke: currentColor;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.jakarta-clock circle,
+.jakarta-clock-second {
+  fill: #e24b4b;
+  stroke: #e24b4b;
+}
+
+.jakarta-card-copy {
+  min-width: 0;
+}
+
+.jakarta-card-place,
+.jakarta-card-zone,
+.jakarta-card-time {
+  margin: 0;
+}
+
+.jakarta-card-place {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.26px;
+}
+
+.jakarta-card-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.44px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.jakarta-card-time span,
+.jakarta-card-zone {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.jakarta-card-zone {
+  margin-top: 2px;
+}
+
+@keyframes jakarta-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .morph-title {
@@ -332,7 +449,7 @@ iframe {
   grid-template-columns: 340px minmax(0, 1fr) 340px 340px;
   grid-template-rows: 338px 161px 161px;
   gap: 16px;
-  margin-top: 188px;
+  margin-top: 204px;
   min-height: calc(100vh - var(--header-h) - 32px - 100px - 80px);
 }
 
@@ -1414,7 +1531,7 @@ iframe {
     top: 20px;
     left: 16px;
     right: 16px;
-    height: 132px;
+    height: 148px;
   }
 
   .signature {
@@ -1426,6 +1543,11 @@ iframe {
     line-height: 16px;
   }
 
+  .hero-place {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
   .morph-title {
     font-size: 48px;
     line-height: 48px;
@@ -1433,7 +1555,7 @@ iframe {
   }
 
   .bento {
-    margin-top: 112px;
+    margin-top: 128px;
     gap: 12px;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 156px 156px 156px 124px;
@@ -1942,8 +2064,13 @@ iframe {
   }
 
   .presence-bar,
-  .presence-bar.is-leaving {
+  .presence-bar.is-leaving,
+  .jakarta-popover {
     animation: none;
+  }
+
+  .jakarta-clock-second {
+    display: none;
   }
 }
 

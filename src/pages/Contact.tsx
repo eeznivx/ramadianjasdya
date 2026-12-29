@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { sound, useSound } from '@anaarsonist/ruido/react'
+import { LocationWithJakarta } from '../components/JakartaTime'
 import { siteConfig } from '../data/siteConfig'
 
 export function Contact() {
@@ -53,7 +54,9 @@ export function Contact() {
           </div>
           <div>
             <p className="footer-label">Location</p>
-            <p className="contact-value">{siteConfig.location}</p>
+            <p className="contact-value">
+              <LocationWithJakarta />
+            </p>
           </div>
           <img
             className="contact-portrait"
