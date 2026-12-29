@@ -8,8 +8,47 @@ type JakartaParts = {
   hour: number
   minute: number
   second: number
-  label: string
+  clock: string
   iso: string
+}
+
+function zoneOffsetMinutes(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date)
+
+  const read = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value ?? '0')
+
+  const asUtc = Date.UTC(
+    read('year'),
+    read('month') - 1,
+    read('day'),
+    read('hour'),
+    read('minute'),
+    read('second'),
+  )
+
+  return Math.round((asUtc - date.getTime()) / 60000)
+}
+
+function relativeOffsetLabel(date: Date, timeZone = TIME_ZONE) {
+  const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const diff = zoneOffsetMinutes(date, timeZone) - zoneOffsetMinutes(date, visitorZone)
+  if (diff === 0) return 'Same time as you'
+
+  const abs = Math.abs(diff)
+  const hours = Math.floor(abs / 60)
+  const minutes = abs % 60
+  const amount = [hours ? `${hours}h` : '', minutes ? `${minutes}m` : ''].filter(Boolean).join(' ')
+  return `${amount} ${diff > 0 ? 'ahead of' : 'behind'} you`
 }
 
 function jakartaParts(date: Date): JakartaParts {
@@ -18,7 +57,7 @@ function jakartaParts(date: Date): JakartaParts {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    hour12: false,
+    hourCycle: 'h23',
   }).formatToParts(date)
 
   const read = (type: Intl.DateTimeFormatPartTypes) =>
@@ -27,47 +66,72 @@ function jakartaParts(date: Date): JakartaParts {
   const hour = read('hour') % 24
   const minute = read('minute')
   const second = read('second')
-  const label = new Intl.DateTimeFormat('en-US', {
-    timeZone: TIME_ZONE,
-    hour: 'numeric',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
-  }).format(date)
+  const clock = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
 
   return {
     hour,
     minute,
     second,
-    label,
-    iso: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}`,
+    clock,
+    iso: `${clock}:${String(second).padStart(2, '0')}`,
+  }
+}
+
+function clockSky(hour: number, minute: number) {
+  const t = hour + minute / 60
+  if (t < 5.5 || t >= 18.5) {
+    return {
+      background: 'linear-gradient(rgb(9, 11, 27), rgb(28, 24, 51))',
+      color: 'rgb(251, 251, 255)',
+    }
+  }
+  if (t < 7) {
+    return {
+      background: 'linear-gradient(rgb(90, 78, 120), rgb(232, 168, 132))',
+      color: 'rgb(28, 24, 36)',
+    }
+  }
+  if (t < 17) {
+    return {
+      background: 'linear-gradient(rgb(92, 156, 214), rgb(196, 220, 240))',
+      color: 'rgb(17, 24, 40)',
+    }
+  }
+  return {
+    background: 'linear-gradient(rgb(74, 92, 150), rgb(232, 160, 140))',
+    color: 'rgb(28, 24, 36)',
   }
 }
 
 function ClockFace({ parts }: { parts: JakartaParts }) {
-  const hourAngle = ((parts.hour % 12) + parts.minute / 60) * 30
-  const minuteAngle = (parts.minute + parts.second / 60) * 6
-  const secondAngle = parts.second * 6
+  const hourValue = parts.hour + parts.minute / 60
+  const minuteValue = parts.minute + parts.second / 60
+  const sky = clockSky(parts.hour, parts.minute)
 
   return (
-    <svg className="jakarta-clock" viewBox="0 0 48 48" aria-hidden="true">
+    <svg
+      className="jakarta-clock"
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      style={{ background: sky.background, color: sky.color }}
+    >
       {Array.from({ length: 12 }, (_, index) => (
         <path
           key={index}
-          d={index % 3 ? 'M24 4.5v1.4' : 'M24 4v2.4'}
+          d={index % 3 ? 'M24 3v1' : 'M24 3v2.5'}
           transform={`rotate(${index * 30} 24 24)`}
-          opacity={index % 3 ? 0.4 : 0.85}
+          opacity={index % 3 ? 0.45 : 0.85}
         />
       ))}
-      <path d="M24 24V15" strokeWidth="2.4" transform={`rotate(${hourAngle} 24 24)`} />
-      <path d="M24 24V10" strokeWidth="1.7" transform={`rotate(${minuteAngle} 24 24)`} />
+      <path d="M24 24V14" strokeWidth="2.5" transform={`rotate(${hourValue * 30} 24 24)`} />
+      <path d="M24 24V8" strokeWidth="1.75" transform={`rotate(${minuteValue * 6} 24 24)`} />
       <path
         className="jakarta-clock-second"
-        d="M24 27V8"
-        strokeWidth="1.2"
-        transform={`rotate(${secondAngle} 24 24)`}
+        d="M24 28V6"
+        stroke="#ff534c"
+        transform={`rotate(${parts.second * 6} 24 24)`}
       />
-      <circle cx="24" cy="24" r="1.7" />
+      <circle cx="24" cy="24" r="1.8" />
     </svg>
   )
 }
@@ -83,17 +147,18 @@ function JakartaCard({ id }: { id: string }) {
   }, [])
 
   const parts = jakartaParts(now)
+  const offset = relativeOffsetLabel(now)
 
   return (
     <div className="jakarta-card" id={id} role="group" aria-label="Current time in Jakarta">
       <ClockFace parts={parts} />
       <div className="jakarta-card-copy">
-        <p className="jakarta-card-place">Jakarta, Indonesia</p>
+        <p className="jakarta-card-place">{siteConfig.location}</p>
         <p className="jakarta-card-time">
-          <time dateTime={parts.iso}>{parts.label}</time>
+          <time dateTime={parts.iso}>{parts.clock}</time>
           <span>WIB</span>
         </p>
-        <p className="jakarta-card-zone">UTC+7 · Asia/Jakarta</p>
+        <p className="jakarta-card-offset">{offset}</p>
       </div>
     </div>
   )
@@ -101,14 +166,17 @@ function JakartaCard({ id }: { id: string }) {
 
 type JakartaTimeProps = {
   children?: ReactNode
+  onOpenChange?: (open: boolean) => void
 }
 
-export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
+export function JakartaTime({ children = 'Jakarta', onOpenChange }: JakartaTimeProps) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef(0)
+  const leaveTimer = useRef(0)
   const cardId = useId()
   const [open, setOpen] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const [coords, setCoords] = useState<{ top: number; left: number } | null>(null)
 
   const clearClose = () => {
@@ -118,19 +186,44 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
     }
   }
 
-  const show = () => {
-    clearClose()
-    setOpen(true)
+  const clearLeave = () => {
+    if (leaveTimer.current) {
+      window.clearTimeout(leaveTimer.current)
+      leaveTimer.current = 0
+    }
   }
 
-  const hideSoon = () => {
+  const show = () => {
     clearClose()
-    closeTimer.current = window.setTimeout(() => setOpen(false), 120)
+    clearLeave()
+    setLeaving(false)
+    setOpen(true)
+    onOpenChange?.(true)
+  }
+
+  const finishHide = () => {
+    setOpen(false)
+    setLeaving(false)
+    setCoords(null)
+    onOpenChange?.(false)
   }
 
   const hide = () => {
     clearClose()
-    setOpen(false)
+    if (!open || leaving) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      finishHide()
+      return
+    }
+    setLeaving(true)
+    clearLeave()
+    leaveTimer.current = window.setTimeout(finishHide, 120)
+  }
+
+  const hideSoon = () => {
+    clearClose()
+    closeTimer.current = window.setTimeout(hide, 120)
   }
 
   useLayoutEffect(() => {
@@ -143,15 +236,17 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
 
       const rect = trigger.getBoundingClientRect()
       const cardRect = card.getBoundingClientRect()
-      const gap = 10
+      const gap = 8
       const pad = 12
-      let left = rect.left + rect.width / 2 - cardRect.width / 2
+      const preferEnd = rect.left > window.innerWidth / 2
+      let left = preferEnd
+        ? rect.right - cardRect.width
+        : rect.left + rect.width / 2 - cardRect.width / 2
       left = Math.min(Math.max(pad, left), window.innerWidth - cardRect.width - pad)
 
-      const below = rect.bottom + gap
-      const above = rect.top - cardRect.height - gap
-      const top =
-        below + cardRect.height <= window.innerHeight - pad || above < pad ? below : above
+      const headerBottom = trigger.closest('.site-header')?.getBoundingClientRect().bottom ?? rect.bottom
+      const below = Math.max(rect.bottom, headerBottom) + gap
+      const top = Math.min(below, window.innerHeight - cardRect.height - pad)
 
       setCoords({ top, left })
     }
@@ -168,13 +263,36 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
   useEffect(() => {
     if (!open) return
 
+    const close = () => {
+      if (closeTimer.current) {
+        window.clearTimeout(closeTimer.current)
+        closeTimer.current = 0
+      }
+      if (leaving) return
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduceMotion) {
+        setOpen(false)
+        setLeaving(false)
+        setCoords(null)
+        onOpenChange?.(false)
+        return
+      }
+      setLeaving(true)
+      if (leaveTimer.current) window.clearTimeout(leaveTimer.current)
+      leaveTimer.current = window.setTimeout(() => {
+        setOpen(false)
+        setLeaving(false)
+        setCoords(null)
+        onOpenChange?.(false)
+      }, 120)
+    }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') hide()
+      if (event.key === 'Escape') close()
     }
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node
       if (triggerRef.current?.contains(target) || cardRef.current?.contains(target)) return
-      hide()
+      close()
     }
 
     window.addEventListener('keydown', onKey)
@@ -183,17 +301,23 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointerdown', onPointer)
     }
-  }, [open])
+  }, [open, leaving, onOpenChange])
 
-  useEffect(() => () => clearClose(), [])
+  useEffect(
+    () => () => {
+      clearClose()
+      clearLeave()
+    },
+    [],
+  )
 
   return (
     <>
       <button
         ref={triggerRef}
         type="button"
-        className="jakarta-time text-link"
-        aria-expanded={open}
+        className="jakarta-time"
+        aria-expanded={open && !leaving}
         aria-controls={open ? cardId : undefined}
         aria-haspopup="dialog"
         onMouseEnter={show}
@@ -212,7 +336,7 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
         ? createPortal(
             <div
               ref={cardRef}
-              className="jakarta-popover"
+              className={`jakarta-popover ${leaving ? 'is-leaving' : ''}`}
               style={
                 coords
                   ? { top: coords.top, left: coords.left }
@@ -226,20 +350,6 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
             document.body,
           )
         : null}
-    </>
-  )
-}
-
-export function LocationWithJakarta({ text = siteConfig.location }: { text?: string }) {
-  const marker = 'Jakarta'
-  const index = text.indexOf(marker)
-  if (index < 0) return <>{text}</>
-
-  return (
-    <>
-      {text.slice(0, index)}
-      <JakartaTime />
-      {text.slice(index + marker.length)}
     </>
   )
 }

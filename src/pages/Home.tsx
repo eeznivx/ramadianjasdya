@@ -2,10 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
-import { JakartaTime } from '../components/JakartaTime'
 import { MorphTitle } from '../components/MorphTitle'
 import { RollText } from '../components/RollText'
-import { Signature } from '../components/Signature'
 import { siteConfig } from '../data/siteConfig'
 
 function ArrowIcon() {
@@ -25,23 +23,9 @@ export function Home() {
   return (
     <main className="home-page">
       <div className="hero-title desktop-only">
-        <div className="hero-identity">
-          <Signature />
-          <p className="hero-full-name">{siteConfig.name}</p>
-          <p className="hero-place">
-            Based in <JakartaTime />, Indonesia
-          </p>
-        </div>
         <MorphTitle text={desktopTitle} />
       </div>
       <div className="hero-title mobile-only">
-        <div className="hero-identity">
-          <Signature />
-          <p className="hero-full-name">{siteConfig.name}</p>
-          <p className="hero-place">
-            Based in <JakartaTime />, Indonesia
-          </p>
-        </div>
         <MorphTitle text={mobileTitle} />
       </div>
 
