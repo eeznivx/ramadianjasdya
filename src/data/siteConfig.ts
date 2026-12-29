@@ -22,6 +22,8 @@ export const siteConfig = {
     href: 'https://discord.com/users/216830165823520768',
   },
   location: 'North Jakarta, Indonesia',
+  birthDate: '30 11 2002',
+  stateCode: 'IDN',
   status: "Let's build products people love to use.",
   assets: {
     noise: '/assets/images/noise.png',

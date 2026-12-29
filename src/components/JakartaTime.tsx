@@ -9,7 +9,10 @@ type JakartaParts = {
   minute: number
   second: number
   clock: string
+  live: string
+  date: string
   iso: string
+  status: string
 }
 
 function zoneOffsetMinutes(date: Date, timeZone: string) {
@@ -67,14 +70,36 @@ function jakartaParts(date: Date): JakartaParts {
   const minute = read('minute')
   const second = read('second')
   const clock = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+  const live = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE,
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date)
+  const dateLabel = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE,
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date)
 
   return {
     hour,
     minute,
     second,
     clock,
+    live,
+    date: dateLabel,
     iso: `${clock}:${String(second).padStart(2, '0')}`,
+    status: jakartaStatus(hour),
   }
+}
+
+function jakartaStatus(hour: number) {
+  if (hour >= 22 || hour < 6) return "This is my time. I'm probably sleeping."
+  if (hour < 9) return "This is my time. I'm probably starting the day."
+  if (hour < 18) return "This is my time. I'm probably working."
+  return "This is my time. I'm probably winding down."
 }
 
 function clockSky(hour: number, minute: number) {
@@ -154,10 +179,12 @@ function JakartaCard({ id }: { id: string }) {
       <ClockFace parts={parts} />
       <div className="jakarta-card-copy">
         <p className="jakarta-card-place">{siteConfig.location}</p>
+        <p className="jakarta-card-status">{parts.status}</p>
         <p className="jakarta-card-time">
-          <time dateTime={parts.iso}>{parts.clock}</time>
+          <time dateTime={parts.iso}>{parts.live}</time>
           <span>WIB</span>
         </p>
+        <p className="jakarta-card-date">{parts.date}</p>
         <p className="jakarta-card-offset">{offset}</p>
       </div>
     </div>
@@ -169,7 +196,7 @@ type JakartaTimeProps = {
   onOpenChange?: (open: boolean) => void
 }
 
-export function JakartaTime({ children = 'Jakarta', onOpenChange }: JakartaTimeProps) {
+export function JakartaTime({ children = siteConfig.timezoneLabel, onOpenChange }: JakartaTimeProps) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef(0)
@@ -244,8 +271,7 @@ export function JakartaTime({ children = 'Jakarta', onOpenChange }: JakartaTimeP
         : rect.left + rect.width / 2 - cardRect.width / 2
       left = Math.min(Math.max(pad, left), window.innerWidth - cardRect.width - pad)
 
-      const headerBottom = trigger.closest('.site-header')?.getBoundingClientRect().bottom ?? rect.bottom
-      const below = Math.max(rect.bottom, headerBottom) + gap
+      const below = rect.bottom + gap
       const top = Math.min(below, window.innerHeight - cardRect.height - pad)
 
       setCoords({ top, left })

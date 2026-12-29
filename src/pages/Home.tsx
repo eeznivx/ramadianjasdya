@@ -79,6 +79,14 @@ export function Home() {
           onMouseLeave={() => setHoverTitle(null)}
         >
           <img src={siteConfig.assets.avatar} alt={`Portrait of ${siteConfig.name}`} />
+          <span className="avatar-grain" aria-hidden="true" />
+          <span className="avatar-band" aria-hidden="true" />
+          <span className="avatar-dash avatar-dash-head" aria-hidden="true" />
+          <span className="avatar-dash avatar-dash-shoulder" aria-hidden="true" />
+          <span className="avatar-role">{siteConfig.roleHomeMobile}</span>
+          <span className="avatar-birth">{siteConfig.birthDate}</span>
+          <span className="avatar-state">STATE {siteConfig.stateCode}</span>
+          <span className="avatar-mark" aria-hidden="true" />
         </a>
 
         <div
