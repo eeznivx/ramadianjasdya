@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
 import { MorphTitle } from '../components/MorphTitle'
 import { RollText } from '../components/RollText'
 import { siteConfig } from '../data/siteConfig'
+import { playCardHover } from '../lib/cardHover'
 
 function ArrowIcon() {
   return (
@@ -20,6 +21,18 @@ export function Home() {
   const mobileTitle = hoverTitle ?? siteConfig.home.mobileTitle
   const cards = Object.fromEntries(siteConfig.home.cards.map((card) => [card.id, card]))
 
+  function cardPointerProps(title: string) {
+    return {
+      onPointerEnter: (event: PointerEvent) => {
+        playCardHover(event)
+        if (event.pointerType === 'mouse') setHoverTitle(title)
+      },
+      onPointerLeave: (event: PointerEvent) => {
+        if (event.pointerType === 'mouse') setHoverTitle(null)
+      },
+    }
+  }
+
   return (
     <main className="home-page">
       <div className="hero-title desktop-only">
@@ -34,8 +47,7 @@ export function Home() {
           to={cards.about.href}
           className="bento-card card-about roll-trigger"
           {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          onMouseEnter={() => setHoverTitle(cards.about.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.about.hoverTitle)}
         >
           <span className="card-label">
             <RollText text={cards.about.label} />
@@ -47,8 +59,7 @@ export function Home() {
           to={cards.portfolio.href}
           className="bento-card card-portfolio roll-trigger"
           {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          onMouseEnter={() => setHoverTitle(cards.portfolio.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.portfolio.hoverTitle)}
         >
           <span className="card-label">
             <RollText text={cards.portfolio.label} />
@@ -60,8 +71,7 @@ export function Home() {
           to={cards.contact.href}
           className="bento-card card-contact roll-trigger"
           {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          onMouseEnter={() => setHoverTitle(cards.contact.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.contact.hoverTitle)}
         >
           <span className="card-label">
             <RollText text={cards.contact.label} />
@@ -75,25 +85,19 @@ export function Home() {
           target="_blank"
           rel="noopener noreferrer"
           {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          onMouseEnter={() => setHoverTitle(cards.avatar.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.avatar.hoverTitle)}
         >
-          <img src={siteConfig.assets.avatar} alt={`Portrait of ${siteConfig.name}`} />
+          <img src={siteConfig.assets.avatarCutout} alt={`Portrait of ${siteConfig.name}`} />
           <span className="avatar-grain" aria-hidden="true" />
-          <span className="avatar-band" aria-hidden="true" />
-          <span className="avatar-dash avatar-dash-head" aria-hidden="true" />
-          <span className="avatar-dash avatar-dash-shoulder" aria-hidden="true" />
           <span className="avatar-role">{siteConfig.roleHomeMobile}</span>
           <span className="avatar-birth">{siteConfig.birthDate}</span>
           <span className="avatar-state">STATE {siteConfig.stateCode}</span>
-          <span className="avatar-mark" aria-hidden="true" />
         </a>
 
         <div
           id="stack"
           className="bento-card card-stack"
-          onMouseEnter={() => setHoverTitle(cards.stack.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.stack.hoverTitle)}
         >
           <Marquee duration={28}>
             {siteConfig.tools.map((tool) => (
@@ -108,8 +112,7 @@ export function Home() {
           to={cards.resume.href}
           className="bento-card card-resume roll-trigger"
           {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          onMouseEnter={() => setHoverTitle(cards.resume.hoverTitle)}
-          onMouseLeave={() => setHoverTitle(null)}
+          {...cardPointerProps(cards.resume.hoverTitle)}
         >
           <span className="card-label">
             <RollText text={cards.resume.label} />

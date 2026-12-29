@@ -4,6 +4,7 @@ import { Footer } from '../components/Footer'
 import { RollText } from '../components/RollText'
 import { Workplace } from '../components/Workplace'
 import { siteConfig, type CaseStudy as CaseStudyData } from '../data/siteConfig'
+import { playCardHover } from '../lib/cardHover'
 
 function CaseStudyBody({ item }: { item: CaseStudyData }) {
   return (
@@ -100,7 +101,13 @@ export function Portfolio() {
       <h1 className="portfolio-heading">{siteConfig.portfolio.heading}</h1>
 
       {siteConfig.portfolio.projects.map((project) => (
-        <Link to={project.href} className="portfolio-card roll-trigger" key={project.id} {...sound('select')}>
+        <Link
+          to={project.href}
+          className="portfolio-card roll-trigger"
+          key={project.id}
+          {...sound('select')}
+          onPointerEnter={playCardHover}
+        >
           <div className="portfolio-card-media">
             <img src={project.poster} alt={project.title} />
           </div>
