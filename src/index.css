@@ -466,9 +466,7 @@ iframe {
   color: var(--fg);
   box-shadow: inset 0px 1px 0px 1px var(--inset);
   backdrop-filter: blur(10px);
-  transition:
-    opacity 0.4s ease,
-    background-color 0.4s ease;
+  transition: background-color 0.4s ease;
 }
 
 html.svg-backdrop .bento-card:not(.card-avatar) {
@@ -594,16 +592,13 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bento:has(.bento-card:hover) .bento-card:not(:hover),
-  .portfolio-index:has(.portfolio-card:hover) .portfolio-card:not(:hover) {
-    opacity: 0.38;
-  }
-
-  .bento-card:hover:not(.card-avatar) {
+  .bento-card:hover:not(.card-avatar),
+  .portfolio-card:hover {
     background: rgba(0, 0, 0, 0.02);
   }
 
-  [data-theme='dark'] .bento-card:hover:not(.card-avatar) {
+  [data-theme='dark'] .bento-card:hover:not(.card-avatar),
+  [data-theme='dark'] .portfolio-card:hover {
     background: rgba(255, 255, 255, 0.02);
   }
 }
@@ -930,7 +925,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   padding: 22px 22px 18px;
   margin-bottom: 80px;
   box-shadow: inset 0px 1px 0px 1px var(--inset);
-  transition: opacity 0.4s ease;
+  transition: background-color 0.4s ease;
 }
 
 .portfolio-card-media {
