@@ -4,6 +4,7 @@ import { play } from '@anaarsonist/ruido'
 import { sound } from '@anaarsonist/ruido/react'
 import { siteConfig } from '../data/siteConfig'
 import { useClock } from '../hooks/useClock'
+import { JakartaTime } from './JakartaTime'
 import { RollText } from './RollText'
 
 type HeaderProps = {
@@ -15,13 +16,15 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   const location = useLocation()
   const { time, city } = useClock()
   const [showMobileClock, setShowMobileClock] = useState(false)
+  const [jakartaOpen, setJakartaOpen] = useState(false)
   const isHome = location.pathname === '/'
   const isCaseStudy = location.pathname.startsWith('/portfolio/')
 
   useEffect(() => {
+    if (jakartaOpen) return
     const id = window.setInterval(() => setShowMobileClock((value) => !value), 2600)
     return () => window.clearInterval(id)
-  }, [])
+  }, [jakartaOpen])
 
   const leftLabel = isHome ? siteConfig.nav.home : isCaseStudy ? siteConfig.nav.back : siteConfig.nav.backHome
   const leftHref = isCaseStudy ? '/portfolio' : '/'
@@ -44,10 +47,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <RollText text={leftLabel} />
         </Link>
         <span className="header-role">{role}</span>
-        <span className={`header-mobile-swap ${showMobileClock ? 'is-clock' : ''}`}>
+        <span className={`header-mobile-swap ${showMobileClock || jakartaOpen ? 'is-clock' : ''}`}>
           <span className="header-role">{mobileRole}</span>
           <span className="header-clock">
-            <span className="clock-zone">{city}</span>
+            <span className="clock-zone">
+              <JakartaTime onOpenChange={setJakartaOpen}>{city}</JakartaTime>
+            </span>
             <span className="clock-dot">•</span>
             <span>{time}</span>
           </span>
@@ -55,7 +60,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       </div>
       <div className="header-right">
         <div className="header-clock">
-          <span className="clock-zone">{siteConfig.cityLabel}</span>
+          <span className="clock-zone">
+            <JakartaTime onOpenChange={setJakartaOpen}>{siteConfig.cityLabel}</JakartaTime>
+          </span>
           <span className="clock-dot">•</span>
           <span>{time}</span>
         </div>
