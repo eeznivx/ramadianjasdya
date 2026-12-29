@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { DiscordPresence } from './components/DiscordPresence'
 import { Header } from './components/Header'
 import { useTheme } from './hooks/useTheme'
 import { About } from './pages/About'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <DiscordPresence />
       </div>
     </BrowserRouter>
   )

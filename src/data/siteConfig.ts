@@ -15,6 +15,12 @@ export const siteConfig = {
   phoneHref: 'tel:+6285155353305',
   linkedin: 'linkedin.com/in/eeznivx',
   linkedinHref: 'https://linkedin.com/in/eeznivx',
+  discord: {
+    userId: '216830165823520768',
+    username: 'eeznivx',
+    displayName: 'Vinzee',
+    href: 'https://discord.com/users/216830165823520768',
+  },
   location: 'North Jakarta, Indonesia',
   status: "Let's build products people love to use.",
   assets: {
