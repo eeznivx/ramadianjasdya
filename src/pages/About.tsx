@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Footer } from '../components/Footer'
 import { Marquee } from '../components/Marquee'
+import { Workplace } from '../components/Workplace'
 import { siteConfig } from '../data/siteConfig'
 
 function HighlightBio({ text }: { text: string }) {
@@ -81,7 +82,9 @@ export function About() {
             <p className="timeline-years">{item.years}</p>
             <div className="timeline-role">
               <h2>{item.title}</h2>
-              <p>{item.org}</p>
+              <p>
+                <Workplace name={item.org} />
+              </p>
             </div>
             <div className="timeline-detail">
               {'kicker' in item && item.kicker ? <p className="timeline-kicker">{item.kicker}</p> : null}

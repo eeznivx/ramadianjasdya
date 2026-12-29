@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { sound } from '@anaarsonist/ruido/react'
 import { Footer } from '../components/Footer'
 import { RollText } from '../components/RollText'
+import { Workplace } from '../components/Workplace'
 import { siteConfig, type CaseStudy as CaseStudyData } from '../data/siteConfig'
 
 function CaseStudyBody({ item }: { item: CaseStudyData }) {
@@ -21,7 +22,9 @@ function CaseStudyBody({ item }: { item: CaseStudyData }) {
         <dl>
           <div>
             <dt>Client:</dt>
-            <dd>{item.client}</dd>
+            <dd>
+              <Workplace name={item.client} />
+            </dd>
           </div>
           <div>
             <dt>Role:</dt>
@@ -105,7 +108,9 @@ export function Portfolio() {
             <span className="portfolio-card-title">
               <RollText text={project.title} />
             </span>
-            <span className="portfolio-card-kicker">{project.kicker}</span>
+            <span className="portfolio-card-kicker">
+              <Workplace name={project.kicker} linked={false} />
+            </span>
           </div>
         </Link>
       ))}

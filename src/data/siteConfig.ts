@@ -311,6 +311,20 @@ export const siteConfig = {
       { name: 'English', level: 'Advanced Level' },
     ],
   },
+  workplaces: {
+    'PT Rubiyat Indonesia': {
+      href: 'https://rubiyat.co.id/',
+      logo: '/assets/logos/rubiyat.png',
+    },
+    'Marbella Hotel Anyer': {
+      href: 'https://marbellaplaceanyer.com/',
+      logo: '/assets/logos/marbella.png',
+    },
+    'Nusantara Expedition Studio': {
+      href: 'https://www.nusantaraexpeditionstudio.my.id/',
+      logo: '/assets/logos/nes.png',
+    },
+  },
   contact: {
     heading: "Let's build products people love to use.",
     services: [
