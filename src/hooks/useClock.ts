@@ -12,7 +12,7 @@ function formatTime(date: Date) {
 
 export function useClock() {
   const [time, setTime] = useState(() => formatTime(new Date()))
-  const city = siteConfig.cityLabel
+  const city = siteConfig.timezoneLabel
 
   useEffect(() => {
     const tick = () => setTime(formatTime(new Date()))

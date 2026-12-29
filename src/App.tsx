@@ -4,6 +4,7 @@ import { useBind, useTheme as useRuidoTheme } from '@anaarsonist/ruido/react'
 import { wood } from '@anaarsonist/ruido/themes'
 import { DiscordPresence } from './components/DiscordPresence'
 import { Header } from './components/Header'
+import { LiquidGlassDefs } from './components/LiquidGlassDefs'
 import { useTheme } from './hooks/useTheme'
 import { enableSound } from './lib/soundSettings'
 import { About } from './pages/About'
@@ -25,6 +26,7 @@ export default function App() {
     <BrowserRouter>
       <div className="app-shell">
         <div className="noise-overlay" aria-hidden="true" />
+        <LiquidGlassDefs />
         <Header theme={theme} onToggleTheme={toggle} />
         <Routes>
           <Route path="/" element={<Home />} />

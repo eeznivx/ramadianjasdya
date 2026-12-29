@@ -61,7 +61,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <div className="header-right">
         <div className="header-clock">
           <span className="clock-zone">
-            <JakartaTime onOpenChange={setJakartaOpen}>{siteConfig.cityLabel}</JakartaTime>
+            <JakartaTime onOpenChange={setJakartaOpen}>{siteConfig.timezoneLabel}</JakartaTime>
           </span>
           <span className="clock-dot">•</span>
           <span>{time}</span>
