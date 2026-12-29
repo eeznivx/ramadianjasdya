@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
 import { MorphTitle } from '../components/MorphTitle'
 import { RollText } from '../components/RollText'
@@ -32,6 +33,7 @@ export function Home() {
         <Link
           to={cards.about.href}
           className="bento-card card-about roll-trigger"
+          {...sound({ cue: 'tap', emphasis: 'subtle' })}
           onMouseEnter={() => setHoverTitle(cards.about.hoverTitle)}
           onMouseLeave={() => setHoverTitle(null)}
         >
@@ -44,6 +46,7 @@ export function Home() {
         <Link
           to={cards.portfolio.href}
           className="bento-card card-portfolio roll-trigger"
+          {...sound({ cue: 'tap', emphasis: 'subtle' })}
           onMouseEnter={() => setHoverTitle(cards.portfolio.hoverTitle)}
           onMouseLeave={() => setHoverTitle(null)}
         >
@@ -56,6 +59,7 @@ export function Home() {
         <Link
           to={cards.contact.href}
           className="bento-card card-contact roll-trigger"
+          {...sound({ cue: 'tap', emphasis: 'subtle' })}
           onMouseEnter={() => setHoverTitle(cards.contact.hoverTitle)}
           onMouseLeave={() => setHoverTitle(null)}
         >
@@ -70,6 +74,7 @@ export function Home() {
           href={cards.avatar.href}
           target="_blank"
           rel="noreferrer"
+          {...sound({ cue: 'tap', emphasis: 'subtle' })}
           onMouseEnter={() => setHoverTitle(cards.avatar.hoverTitle)}
           onMouseLeave={() => setHoverTitle(null)}
         >
@@ -94,6 +99,7 @@ export function Home() {
         <Link
           to={cards.resume.href}
           className="bento-card card-resume roll-trigger"
+          {...sound({ cue: 'tap', emphasis: 'subtle' })}
           onMouseEnter={() => setHoverTitle(cards.resume.hoverTitle)}
           onMouseLeave={() => setHoverTitle(null)}
         >

@@ -1,10 +1,15 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import { sound, useSound } from '@anaarsonist/ruido/react'
 import { siteConfig } from '../data/siteConfig'
 
 export function Contact() {
   const [services, setServices] = useState<string[]>([])
   const [interest, setInterest] = useState('')
   const [sent, setSent] = useState(false)
+  const playSuccess = useSound('success')
+  const playError = useSound('error')
+  const playWarning = useSound('warning')
+  const invalidPlayed = useRef(false)
 
   const toggleService = (service: string) => {
     setServices((current) =>
@@ -14,7 +19,12 @@ export function Contact() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (sent) {
+      playWarning()
+      return
+    }
     setSent(true)
+    playSuccess()
   }
 
   return (
@@ -25,19 +35,19 @@ export function Contact() {
         <div className="contact-info">
           <div>
             <p className="footer-label">Phone</p>
-            <a className="contact-value" href={siteConfig.phoneHref}>
+            <a className="contact-value" href={siteConfig.phoneHref} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.phone}
             </a>
           </div>
           <div>
             <p className="footer-label">Email</p>
-            <a className="contact-value" href={`mailto:${siteConfig.email}`}>
+            <a className="contact-value" href={`mailto:${siteConfig.email}`} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.email}
             </a>
           </div>
           <div>
             <p className="footer-label">LinkedIn</p>
-            <a className="contact-value" href={siteConfig.linkedinHref} target="_blank" rel="noreferrer">
+            <a className="contact-value" href={siteConfig.linkedinHref} target="_blank" rel="noreferrer" {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.linkedin}
             </a>
           </div>
@@ -52,14 +62,25 @@ export function Contact() {
           />
         </div>
 
-        <form className="contact-form" onSubmit={onSubmit}>
+        <form
+          className="contact-form"
+          onSubmit={onSubmit}
+          onInvalid={() => {
+            if (invalidPlayed.current) return
+            invalidPlayed.current = true
+            playError()
+            window.requestAnimationFrame(() => {
+              invalidPlayed.current = false
+            })
+          }}
+        >
           <label>
             Full name
-            <input name="name" type="text" placeholder="ex. John Smith" required />
+            <input name="name" type="text" placeholder="ex. John Smith" required {...sound('type')} />
           </label>
           <label>
             Email
-            <input name="email" type="email" placeholder="hello@website.com" required />
+            <input name="email" type="email" placeholder="hello@website.com" required {...sound('type')} />
           </label>
 
           <div className="choice-grid">
@@ -70,6 +91,7 @@ export function Contact() {
                   type="button"
                   key={service}
                   className={`choice-pill ${services.includes(service) ? 'is-on' : ''}`}
+                  {...sound('toggle')}
                   onClick={() => toggleService(service)}
                 >
                   <span className="choice-dot" />
@@ -84,6 +106,7 @@ export function Contact() {
                   type="button"
                   key={item}
                   className={`choice-pill ${interest === item ? 'is-on' : ''}`}
+                  {...sound('select')}
                   onClick={() => setInterest(item)}
                 >
                   <span className="choice-dot" />
@@ -95,10 +118,10 @@ export function Contact() {
 
           <label>
             Share More Details
-            <textarea name="details" placeholder="About your project..." rows={5} />
+            <textarea name="details" placeholder="About your project..." rows={5} {...sound('type')} />
           </label>
 
-          <button className="submit-btn" type="submit">
+          <button className="submit-btn" type="submit" {...sound({ cue: 'tap', release: true })}>
             {sent ? 'Sent' : 'Submit'}
           </button>
 

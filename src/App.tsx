@@ -1,7 +1,11 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { useBind, useTheme as useRuidoTheme } from '@anaarsonist/ruido/react'
+import { wood } from '@anaarsonist/ruido/themes'
 import { DiscordPresence } from './components/DiscordPresence'
 import { Header } from './components/Header'
 import { useTheme } from './hooks/useTheme'
+import { restoreSound } from './lib/soundSettings'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
@@ -10,6 +14,12 @@ import { Resume } from './pages/Resume'
 
 export default function App() {
   const { theme, toggle } = useTheme()
+  useBind()
+  useRuidoTheme(wood)
+
+  useEffect(() => {
+    restoreSound()
+  }, [])
 
   return (
     <BrowserRouter>
