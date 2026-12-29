@@ -4,7 +4,6 @@ import { play } from '@anaarsonist/ruido'
 import { sound } from '@anaarsonist/ruido/react'
 import { siteConfig } from '../data/siteConfig'
 import { useClock } from '../hooks/useClock'
-import { useSoundPref } from '../hooks/useSoundPref'
 import { RollText } from './RollText'
 
 type HeaderProps = {
@@ -15,7 +14,6 @@ type HeaderProps = {
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const location = useLocation()
   const { time, city } = useClock()
-  const { on: soundOn, toggle: toggleSound } = useSoundPref()
   const [showMobileClock, setShowMobileClock] = useState(false)
   const isHome = location.pathname === '/'
   const isCaseStudy = location.pathname.startsWith('/portfolio/')
@@ -61,17 +59,6 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <span className="clock-dot">•</span>
           <span>{time}</span>
         </div>
-        <button
-          type="button"
-          className={`sound-toggle ${soundOn ? 'is-on' : ''}`}
-          role="switch"
-          aria-checked={soundOn}
-          aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
-          onClick={toggleSound}
-        >
-          <span className="sound-toggle-full">{soundOn ? 'Sound' : 'Muted'}</span>
-          <span className="sound-toggle-short">{soundOn ? 'On' : 'Off'}</span>
-        </button>
         <button
           type="button"
           className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}

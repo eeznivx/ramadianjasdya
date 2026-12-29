@@ -25,6 +25,8 @@ export function DiscordPresence() {
   const [open, setOpen] = useState(false)
   const [avatarFailed, setAvatarFailed] = useState(false)
   const [failedArt, setFailedArt] = useState<string | null>(null)
+  const [barMounted, setBarMounted] = useState(false)
+  const [barLeaving, setBarLeaving] = useState(false)
 
   const user = presence?.discord_user
   const name = displayName(user, siteConfig.discord.displayName)
@@ -58,6 +60,31 @@ export function DiscordPresence() {
       ? [activity.name !== title ? activity.name : null, activity.state].filter(Boolean).join(' · ')
       : `@${user?.username ?? siteConfig.discord.username}`
   const progress = spotify ? spotifyProgress(spotify, now) : null
+  const visible =
+    loadState === 'ready' &&
+    (status === 'online' || status === 'idle' || status === 'dnd')
+
+  if (visible && (!barMounted || barLeaving)) {
+    setBarMounted(true)
+    setBarLeaving(false)
+  } else if (!visible && barMounted && !barLeaving) {
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) setBarMounted(false)
+    else setBarLeaving(true)
+  }
+
+  if (!visible && open) setOpen(false)
+
+  useEffect(() => {
+    if (!barLeaving) return
+    const id = window.setTimeout(() => {
+      setBarMounted(false)
+      setBarLeaving(false)
+    }, 280)
+    return () => window.clearTimeout(id)
+  }, [barLeaving])
 
   useEffect(() => {
     if (!open) return
@@ -71,11 +98,13 @@ export function DiscordPresence() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  if (!barMounted) return null
+
   return (
     <>
       <button
         type="button"
-        className={`presence-bar${open ? ' is-open' : ''}`}
+        className={`presence-bar${open ? ' is-open' : ''}${barLeaving ? ' is-leaving' : ''}`}
         onClick={() => {
           play('open', { emphasis: 'subtle' })
           setOpen(true)
@@ -190,7 +219,7 @@ export function DiscordPresence() {
               <a
                 href={DISCORD_PROFILE_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => play('tap', { emphasis: 'subtle' })}
               >
                 Open Discord
@@ -199,7 +228,7 @@ export function DiscordPresence() {
                 <a
                   href={`https://open.spotify.com/track/${spotify.track_id}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() => play('tap', { emphasis: 'subtle' })}
                 >
                   Open in Spotify

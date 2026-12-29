@@ -5,7 +5,7 @@ import { wood } from '@anaarsonist/ruido/themes'
 import { DiscordPresence } from './components/DiscordPresence'
 import { Header } from './components/Header'
 import { useTheme } from './hooks/useTheme'
-import { restoreSound } from './lib/soundSettings'
+import { enableSound } from './lib/soundSettings'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
@@ -18,7 +18,7 @@ export default function App() {
   useRuidoTheme(wood)
 
   useEffect(() => {
-    restoreSound()
+    enableSound()
   }, [])
 
   return (

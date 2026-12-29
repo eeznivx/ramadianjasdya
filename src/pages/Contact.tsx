@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { sound, useSound } from '@anaarsonist/ruido/react'
+import { LocationWithJakarta } from '../components/JakartaTime'
 import { siteConfig } from '../data/siteConfig'
 
 export function Contact() {
@@ -35,25 +36,27 @@ export function Contact() {
         <div className="contact-info">
           <div>
             <p className="footer-label">Phone</p>
-            <a className="contact-value" href={siteConfig.phoneHref} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
+            <a className="contact-value text-link" href={siteConfig.phoneHref} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.phone}
             </a>
           </div>
           <div>
             <p className="footer-label">Email</p>
-            <a className="contact-value" href={`mailto:${siteConfig.email}`} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
+            <a className="contact-value text-link" href={`mailto:${siteConfig.email}`} {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.email}
             </a>
           </div>
           <div>
             <p className="footer-label">LinkedIn</p>
-            <a className="contact-value" href={siteConfig.linkedinHref} target="_blank" rel="noreferrer" {...sound({ cue: 'tap', emphasis: 'subtle' })}>
+            <a className="contact-value text-link" href={siteConfig.linkedinHref} target="_blank" rel="noopener noreferrer" {...sound({ cue: 'tap', emphasis: 'subtle' })}>
               {siteConfig.linkedin}
             </a>
           </div>
           <div>
             <p className="footer-label">Location</p>
-            <p className="contact-value">{siteConfig.location}</p>
+            <p className="contact-value">
+              <LocationWithJakarta />
+            </p>
           </div>
           <img
             className="contact-portrait"
