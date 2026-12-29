@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { sound } from '@anaarsonist/ruido/react'
 import { Footer } from '../components/Footer'
 import { RollText } from '../components/RollText'
 import { siteConfig, type CaseStudy as CaseStudyData } from '../data/siteConfig'
@@ -96,7 +97,7 @@ export function Portfolio() {
       <h1 className="portfolio-heading">{siteConfig.portfolio.heading}</h1>
 
       {siteConfig.portfolio.projects.map((project) => (
-        <Link to={project.href} className="portfolio-card roll-trigger" key={project.id}>
+        <Link to={project.href} className="portfolio-card roll-trigger" key={project.id} {...sound('select')}>
           <div className="portfolio-card-media">
             <img src={project.poster} alt={project.title} />
           </div>
@@ -126,7 +127,7 @@ export function CaseStudy() {
     <main className="inner-page portfolio-page">
       <CaseStudyBody item={item} />
 
-      <Link to="/portfolio" className="go-back">
+      <Link to="/portfolio" className="go-back" {...sound({ cue: 'tap', emphasis: 'subtle' })}>
         Go Back
       </Link>
 

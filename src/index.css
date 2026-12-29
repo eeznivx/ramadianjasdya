@@ -195,6 +195,30 @@ iframe {
   gap: 28px;
 }
 
+.sound-toggle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.32px;
+  line-height: 22.4px;
+  color: var(--muted);
+}
+
+.sound-toggle.is-on {
+  color: inherit;
+}
+
+.sound-toggle-short {
+  display: none;
+}
+
+.site-header.is-home .sound-toggle {
+  color: #fff;
+}
+
 .header-clock {
   gap: 6px;
 }
@@ -1299,9 +1323,18 @@ iframe {
   }
 
   .header-link,
-  .header-role {
+  .header-role,
+  .sound-toggle {
     font-size: 14px;
     line-height: 20px;
+  }
+
+  .sound-toggle-full {
+    display: none;
+  }
+
+  .sound-toggle-short {
+    display: inline;
   }
 
   .header-left {
@@ -1314,6 +1347,7 @@ iframe {
 
   .header-right {
     flex-shrink: 0;
+    gap: 12px;
   }
 
   .home-page {

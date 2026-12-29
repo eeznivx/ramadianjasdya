@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { play } from '@anaarsonist/ruido'
+import { sound } from '@anaarsonist/ruido/react'
 import { Footer } from '../components/Footer'
 import { siteConfig } from '../data/siteConfig'
 
@@ -8,7 +10,10 @@ export function Resume() {
   useEffect(() => {
     if (!zoomed) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setZoomed(false)
+      if (event.key === 'Escape') {
+        play('close', { emphasis: 'subtle' })
+        setZoomed(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -16,7 +21,14 @@ export function Resume() {
 
   return (
     <main className="inner-page resume-page">
-      <button type="button" className={`resume-frame ${zoomed ? 'is-zoomed' : ''}`} onClick={() => setZoomed((v) => !v)}>
+      <button
+        type="button"
+        className={`resume-frame ${zoomed ? 'is-zoomed' : ''}`}
+        onClick={() => {
+          play(zoomed ? 'close' : 'open', { emphasis: 'subtle' })
+          setZoomed((value) => !value)
+        }}
+      >
         <img src={siteConfig.assets.resume} alt={`${siteConfig.name} resume`} />
         <span className="zoom-hint">
           <span className="zoom-plus">+</span>
@@ -24,12 +36,20 @@ export function Resume() {
         </span>
       </button>
 
-      <a className="resume-download" href={siteConfig.assets.resumePdf} download>
+      <a className="resume-download" href={siteConfig.assets.resumePdf} download {...sound('tap')}>
         Download resume
       </a>
 
       {zoomed ? (
-        <div className="resume-modal" onClick={() => setZoomed(false)} role="dialog" aria-modal="true">
+        <div
+          className="resume-modal"
+          onClick={() => {
+            play('close', { emphasis: 'subtle' })
+            setZoomed(false)
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
           <img src={siteConfig.assets.resume} alt={`${siteConfig.name} resume zoomed`} />
         </div>
       ) : null}

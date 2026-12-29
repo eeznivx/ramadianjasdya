@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { play } from '@anaarsonist/ruido'
+import { sound } from '@anaarsonist/ruido/react'
 import { siteConfig } from '../data/siteConfig'
 import { useClock } from '../hooks/useClock'
+import { useSoundPref } from '../hooks/useSoundPref'
 import { RollText } from './RollText'
 
 type HeaderProps = {
@@ -12,6 +15,7 @@ type HeaderProps = {
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const location = useLocation()
   const { time, city } = useClock()
+  const { on: soundOn, toggle: toggleSound } = useSoundPref()
   const [showMobileClock, setShowMobileClock] = useState(false)
   const isHome = location.pathname === '/'
   const isCaseStudy = location.pathname.startsWith('/portfolio/')
@@ -33,7 +37,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className={`site-header ${isHome ? 'is-home' : ''}`}>
       <div className="header-left">
-        <Link to={leftHref} className="header-link roll-trigger">
+        <Link to={leftHref} className="header-link roll-trigger" {...sound({ cue: 'tap', emphasis: 'subtle' })}>
           {!isHome && (
             <span className="back-arrow" aria-hidden="true">
               ←
@@ -59,8 +63,22 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </div>
         <button
           type="button"
+          className={`sound-toggle ${soundOn ? 'is-on' : ''}`}
+          role="switch"
+          aria-checked={soundOn}
+          aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
+          onClick={toggleSound}
+        >
+          <span className="sound-toggle-full">{soundOn ? 'Sound' : 'Muted'}</span>
+          <span className="sound-toggle-short">{soundOn ? 'On' : 'Off'}</span>
+        </button>
+        <button
+          type="button"
           className={`theme-toggle ${theme === 'dark' ? 'is-dark' : ''}`}
-          onClick={onToggleTheme}
+          onClick={() => {
+            play('toggle', { pitch: theme === 'light' ? 2 : -2 })
+            onToggleTheme()
+          }}
           aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
         >
           <span className="theme-dot" />

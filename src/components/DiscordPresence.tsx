@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { play } from '@anaarsonist/ruido'
 import { siteConfig } from '../data/siteConfig'
 import { useLanyard, useNow } from '../hooks/useLanyard'
 import {
@@ -61,7 +62,10 @@ export function DiscordPresence() {
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        play('close', { emphasis: 'subtle' })
+        setOpen(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -72,7 +76,10 @@ export function DiscordPresence() {
       <button
         type="button"
         className={`presence-bar${open ? ' is-open' : ''}`}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          play('open', { emphasis: 'subtle' })
+          setOpen(true)
+        }}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={`${name} on Discord, ${statusLabel}`}
@@ -114,7 +121,13 @@ export function DiscordPresence() {
       </button>
 
       {open ? (
-        <div className="presence-modal-backdrop" onClick={() => setOpen(false)}>
+        <div
+          className="presence-modal-backdrop"
+          onClick={() => {
+            play('close', { emphasis: 'subtle' })
+            setOpen(false)
+          }}
+        >
           <div
             className="presence-modal"
             role="dialog"
@@ -125,7 +138,10 @@ export function DiscordPresence() {
             <button
               type="button"
               className="presence-modal-close"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                play('close', { emphasis: 'subtle' })
+                setOpen(false)
+              }}
               aria-label="Close"
             >
               ×
@@ -171,7 +187,12 @@ export function DiscordPresence() {
             </p>
 
             <div className="presence-modal-actions">
-              <a href={DISCORD_PROFILE_URL} target="_blank" rel="noreferrer">
+              <a
+                href={DISCORD_PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => play('tap', { emphasis: 'subtle' })}
+              >
                 Open Discord
               </a>
               {spotify ? (
@@ -179,6 +200,7 @@ export function DiscordPresence() {
                   href={`https://open.spotify.com/track/${spotify.track_id}`}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => play('tap', { emphasis: 'subtle' })}
                 >
                   Open in Spotify
                 </a>
