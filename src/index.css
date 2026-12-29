@@ -1568,3 +1568,287 @@ iframe {
     font-size: 22px;
   }
 }
+
+.discord-presence {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(220px, 1.1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: inset 0px 1px 0px 1px var(--inset);
+}
+
+.discord-presence-home {
+  position: relative;
+  z-index: 3;
+  margin-top: 168px;
+}
+
+.home-page .bento {
+  margin-top: 16px;
+}
+
+.discord-presence-about {
+  max-width: 720px;
+  margin-top: 36px;
+}
+
+.about-page .about-bio {
+  margin-top: 48px;
+}
+
+.discord-presence-avatar {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+}
+
+.discord-presence-avatar > img:first-child {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--chip);
+}
+
+.discord-presence-decoration {
+  position: absolute;
+  inset: -10px;
+  width: 92px;
+  height: 92px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.discord-presence-avatar .discord-presence-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  border: 3px solid var(--bg);
+}
+
+.discord-presence-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.discord-presence-kicker {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.28px;
+}
+
+.discord-presence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.discord-presence-heading strong {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.44px;
+  line-height: 26px;
+}
+
+.discord-presence-user,
+.discord-presence-detail,
+.discord-presence-status {
+  color: var(--muted);
+}
+
+.discord-presence-user,
+.discord-presence-detail,
+.discord-presence-status,
+.discord-presence-activity,
+.discord-presence-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22.4px;
+  letter-spacing: -0.32px;
+}
+
+.discord-presence-status {
+  margin-top: 6px;
+}
+
+.discord-presence-live {
+  min-width: 0;
+  justify-self: end;
+  text-align: right;
+}
+
+.discord-presence-live .discord-presence-activity,
+.discord-presence-live .discord-presence-title,
+.discord-presence-live .discord-presence-detail {
+  margin-top: 0;
+}
+
+.discord-presence-live .discord-presence-title,
+.discord-presence-live .discord-presence-detail,
+.discord-presence-live .discord-presence-secondary {
+  margin-top: 2px;
+}
+
+.discord-presence-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8a8a8a;
+  flex: 0 0 auto;
+}
+
+.discord-presence-dot.is-online {
+  background: var(--status);
+}
+
+.discord-presence-dot.is-idle {
+  background: #f0b232;
+}
+
+.discord-presence-dot.is-dnd {
+  background: #f23f43;
+}
+
+.discord-presence-activity,
+.discord-presence-title {
+  margin-top: 10px;
+  color: var(--fg);
+}
+
+.discord-presence-title {
+  font-weight: 600;
+}
+
+.discord-presence-detail {
+  margin-top: 2px;
+}
+
+.discord-presence-secondary {
+  margin-top: 10px;
+}
+
+.discord-presence-activity-block,
+.discord-presence-spotify {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.discord-presence-activity-block img,
+.discord-presence-spotify img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--chip);
+  flex: 0 0 auto;
+}
+
+.discord-presence-progress {
+  margin-top: 10px;
+  min-width: 180px;
+}
+
+.discord-presence-progress-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--chip);
+}
+
+.discord-presence-progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+}
+
+.discord-presence-progress p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: -0.26px;
+}
+
+@media (max-width: 1100px) {
+  .discord-presence-home {
+    margin-top: 96px;
+  }
+
+  .home-page .bento {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .discord-presence {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 14px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+
+  .discord-presence-live {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .discord-presence-activity-block,
+  .discord-presence-spotify {
+    justify-content: flex-start;
+  }
+
+  .discord-presence-home {
+    margin-top: 112px;
+  }
+
+  .discord-presence-about {
+    margin-top: 24px;
+  }
+
+  .about-page .about-bio {
+    margin-top: 32px;
+  }
+
+  .discord-presence-avatar,
+  .discord-presence-avatar > img:first-child {
+    width: 56px;
+    height: 56px;
+  }
+
+  .discord-presence-decoration {
+    inset: -8px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .discord-presence-heading strong {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .discord-presence-user,
+  .discord-presence-detail,
+  .discord-presence-status,
+  .discord-presence-activity,
+  .discord-presence-title {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+
+  .discord-presence-activity-block img,
+  .discord-presence-spotify img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+}
