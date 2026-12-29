@@ -466,6 +466,9 @@ iframe {
   color: var(--fg);
   box-shadow: inset 0px 1px 0px 1px var(--inset);
   backdrop-filter: blur(10px);
+  transition:
+    opacity 0.4s ease,
+    background-color 0.4s ease;
 }
 
 html.svg-backdrop .bento-card:not(.card-avatar) {
@@ -490,8 +493,12 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 .card-avatar {
   grid-column: 3;
   grid-row: 2 / 4;
-  background: #cfcfcf;
+  background: #e7e7e7;
   backdrop-filter: none;
+}
+
+[data-theme='dark'] .card-avatar {
+  background: #1b1b1b;
 }
 
 .card-stack {
@@ -538,82 +545,47 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 .card-avatar img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 62% 8%;
-  transform: scale(1.28);
-  transform-origin: 60% 18%;
-  filter: grayscale(1) contrast(1.48) brightness(1.02);
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .avatar-grain,
-.avatar-band,
-.avatar-dash,
 .avatar-role,
 .avatar-birth,
-.avatar-state,
-.avatar-mark {
+.avatar-state {
   position: absolute;
   pointer-events: none;
 }
 
 .avatar-grain {
   inset: 0;
-  opacity: 0.34;
+  opacity: 0.16;
   mix-blend-mode: overlay;
   background-image: url('/assets/images/noise.png');
   background-size: 140px 140px;
 }
 
-.avatar-band {
-  left: 0;
-  right: 0;
-  top: 28%;
-  height: 22%;
-  background: linear-gradient(
-    180deg,
-    rgba(120, 120, 120, 0.18),
-    rgba(70, 70, 70, 0.38) 50%,
-    rgba(120, 120, 120, 0.16)
-  );
-  backdrop-filter: blur(10px);
-}
-
-.avatar-dash {
-  height: 3px;
-  background: #111;
-}
-
-.avatar-dash-head {
-  top: 20%;
-  right: 22%;
-  width: 16px;
-}
-
-.avatar-dash-shoulder {
-  left: 18%;
-  top: 70%;
-  width: 26px;
-}
-
 .avatar-role,
 .avatar-birth,
 .avatar-state {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 11px;
+  color: #fff;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   line-height: 1.2;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(0, 0, 0, 0.45);
 }
 
 .avatar-role {
-  top: 18%;
+  top: 8%;
   right: 8%;
 }
 
 .avatar-birth {
   left: 8%;
-  top: 56%;
+  top: 58%;
 }
 
 .avatar-state {
@@ -621,13 +593,26 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   top: 72%;
 }
 
-.avatar-mark {
-  right: 11%;
-  bottom: 14%;
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid rgba(255, 255, 255, 0.88);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.88);
+@media (hover: hover) and (pointer: fine) {
+  .bento:has(.bento-card:hover) .bento-card:not(:hover),
+  .portfolio-index:has(.portfolio-card:hover) .portfolio-card:not(:hover) {
+    opacity: 0.38;
+  }
+
+  .bento-card:hover:not(.card-avatar) {
+    background: rgba(0, 0, 0, 0.02);
+  }
+
+  [data-theme='dark'] .bento-card:hover:not(.card-avatar) {
+    background: rgba(255, 255, 255, 0.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .portfolio-card {
+    transition: none;
+  }
 }
 
 .marquee {
@@ -945,6 +930,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   padding: 22px 22px 18px;
   margin-bottom: 80px;
   box-shadow: inset 0px 1px 0px 1px var(--inset);
+  transition: opacity 0.4s ease;
 }
 
 .portfolio-card-media {
@@ -1682,33 +1668,20 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   .avatar-role,
   .avatar-birth,
   .avatar-state {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .avatar-role {
-    top: 18%;
+    top: 8%;
     right: 7%;
   }
 
   .avatar-birth {
-    top: 56%;
+    top: 58%;
   }
 
   .avatar-state {
     top: 72%;
-  }
-
-  .avatar-dash-head {
-    width: 12px;
-  }
-
-  .avatar-dash-shoulder {
-    width: 18px;
-  }
-
-  .avatar-mark {
-    width: 6px;
-    height: 6px;
   }
 
   .tool-chip {

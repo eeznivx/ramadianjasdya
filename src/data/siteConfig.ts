@@ -28,6 +28,7 @@ export const siteConfig = {
   assets: {
     noise: '/assets/images/noise.png',
     avatar: '/assets/images/avatar.jpg',
+    avatarCutout: '/assets/images/avatar-cutout.png',
     portrait: '/assets/images/about-portrait.jpg',
     resume: '/assets/images/resume.png',
     resumePdf: '/assets/ramadian-jasdya-resume.pdf',
