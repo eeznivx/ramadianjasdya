@@ -196,27 +196,15 @@ export function JakartaTime({ children = 'Jakarta' }: JakartaTimeProps) {
         aria-expanded={open}
         aria-controls={open ? cardId : undefined}
         aria-haspopup="dialog"
-        onMouseEnter={() => {
-          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) show()
-        }}
-        onMouseLeave={() => {
-          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) hideSoon()
-        }}
+        onMouseEnter={show}
+        onMouseLeave={hideSoon}
         onFocus={show}
         onBlur={(event) => {
           const next = event.relatedTarget as Node | null
           if (cardRef.current?.contains(next)) return
           hide()
         }}
-        onClick={() => {
-          const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-          if (hoverPointer) {
-            show()
-            return
-          }
-          if (open) hide()
-          else show()
-        }}
+        onClick={show}
       >
         {children}
       </button>
