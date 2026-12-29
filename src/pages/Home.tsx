@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { DiscordPresence } from '../components/DiscordPresence'
 import { Marquee } from '../components/Marquee'
 import { MorphTitle } from '../components/MorphTitle'
 import { RollText } from '../components/RollText'
@@ -28,8 +27,6 @@ export function Home() {
       <div className="hero-title mobile-only">
         <MorphTitle text={mobileTitle} />
       </div>
-
-      <DiscordPresence variant="home" />
 
       <section className="bento">
         <Link

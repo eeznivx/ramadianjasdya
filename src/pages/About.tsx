@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { DiscordPresence } from '../components/DiscordPresence'
 import { Footer } from '../components/Footer'
 import { Marquee } from '../components/Marquee'
 import { siteConfig } from '../data/siteConfig'
@@ -46,7 +45,6 @@ export function About() {
   return (
     <main className="inner-page about-page">
       <h1 className="page-title">About</h1>
-      <DiscordPresence variant="about" />
       <HighlightBio text={siteConfig.about.bio} />
 
       <div className="about-portrait">
