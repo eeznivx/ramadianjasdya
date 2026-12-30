@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
 import { MorphTitle } from '../components/MorphTitle'
+import { AgeHintCard, PhotoHint, PlaceHintCard } from '../components/PhotoHint'
 import { RollText } from '../components/RollText'
 import { siteConfig } from '../data/siteConfig'
 import { playCardHover } from '../lib/cardHover'
@@ -79,20 +80,34 @@ export function Home() {
           <ArrowIcon />
         </Link>
 
-        <a
-          className="bento-card card-avatar"
-          href={cards.avatar.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          {...sound({ cue: 'tap', emphasis: 'subtle' })}
-          {...cardPointerProps(cards.avatar.hoverTitle)}
-        >
-          <img src={siteConfig.assets.avatarCutout} alt={`Portrait of ${siteConfig.name}`} />
-          <span className="avatar-grain" aria-hidden="true" />
-          <span className="avatar-role">{siteConfig.roleHomeMobile}</span>
-          <span className="avatar-birth">{siteConfig.birthDate}</span>
-          <span className="avatar-state">STATE {siteConfig.stateCode}</span>
-        </a>
+        <div className="bento-card card-avatar" {...cardPointerProps(cards.avatar.hoverTitle)}>
+          <a
+            className="card-avatar-link"
+            href={cards.avatar.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${siteConfig.name} on Discord`}
+            {...sound({ cue: 'tap', emphasis: 'subtle' })}
+          >
+            <img src={siteConfig.assets.avatarCutout} alt={`Portrait of ${siteConfig.name}`} />
+            <span className="avatar-grain" aria-hidden="true" />
+            <span className="avatar-role">{siteConfig.roleHomeMobile}</span>
+          </a>
+          <PhotoHint
+            className="avatar-birth"
+            label={siteConfig.birthDate}
+            ariaLabel="Birth date, show live age"
+          >
+            <AgeHintCard />
+          </PhotoHint>
+          <PhotoHint
+            className="avatar-state"
+            label={`STATE ${siteConfig.stateCode}`}
+            ariaLabel="State IDN, show Indonesia coordinates"
+          >
+            <PlaceHintCard />
+          </PhotoHint>
+        </div>
 
         <div
           id="stack"
