@@ -86,7 +86,6 @@ export function Home() {
             href={cards.avatar.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${siteConfig.name} on Discord`}
             {...sound({ cue: 'tap', emphasis: 'subtle' })}
           >
             <img src={siteConfig.assets.avatarCutout} alt={`Portrait of ${siteConfig.name}`} />
