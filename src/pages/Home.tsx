@@ -4,6 +4,8 @@ import { sound } from '@anaarsonist/ruido/react'
 import { Marquee } from '../components/Marquee'
 import { MorphTitle } from '../components/MorphTitle'
 import { AgeHintCard, PhotoHint, PlaceHintCard } from '../components/PhotoHint'
+import { Footer } from '../components/Footer'
+import { PetCat } from '../components/PetCat'
 import { RollText } from '../components/RollText'
 import { siteConfig } from '../data/siteConfig'
 import { playCardHover } from '../lib/cardHover'
@@ -133,6 +135,11 @@ export function Home() {
           </span>
           <ArrowIcon />
         </Link>
+      </section>
+
+      <section className="home-footer" aria-label="Play with the cat">
+        <PetCat />
+        <Footer />
       </section>
     </main>
   )

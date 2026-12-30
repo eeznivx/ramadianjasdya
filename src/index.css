@@ -252,6 +252,26 @@ iframe {
   padding: 16px 16px 96px;
 }
 
+.home-footer {
+  margin-top: 72px;
+  padding-bottom: 24px;
+}
+
+.pet-cat {
+  display: block;
+  width: 100%;
+  height: min(68vh, 560px);
+  margin: 0 0 36px;
+  border-radius: 28px;
+  touch-action: none;
+  cursor: default;
+  background: #fff;
+}
+
+[data-theme='dark'] .pet-cat {
+  background: #262629;
+}
+
 .liquid-glass-defs {
   position: absolute;
   width: 0;
