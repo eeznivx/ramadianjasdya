@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useBind, useTheme as useRuidoTheme } from '@anaarsonist/ruido/react'
 import { wood } from '@anaarsonist/ruido/themes'
+import { Analytics } from '@vercel/analytics/react'
 import { DiscordPresence } from './components/DiscordPresence'
 import { Header } from './components/Header'
 import { LiquidGlassDefs } from './components/LiquidGlassDefs'
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <DiscordPresence />
+        <Analytics />
       </div>
     </BrowserRouter>
   )
