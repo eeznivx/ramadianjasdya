@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { AboutMorph } from '../components/AboutMorph'
+import { AboutStickers } from '../components/AboutStickers'
+import { CursorHint } from '../components/CursorHint'
 import { Footer } from '../components/Footer'
+import { GithubChart } from '../components/GithubChart'
+import { useGithubPublic } from '../hooks/useGithubPublic'
 import { Marquee } from '../components/Marquee'
 import { Workplace } from '../components/Workplace'
 import { siteConfig } from '../data/siteConfig'
@@ -43,9 +48,14 @@ function HighlightBio({ text }: { text: string }) {
 }
 
 export function About() {
+  const github = useGithubPublic()
+
   return (
     <main className="inner-page about-page">
+      <CursorHint />
       <h1 className="page-title">About</h1>
+      <AboutMorph />
+      <AboutStickers github={github} />
       <HighlightBio text={siteConfig.about.bio} />
 
       <div className="about-portrait">
@@ -102,6 +112,8 @@ export function About() {
           ))}
         </ul>
       </section>
+
+      <GithubChart data={github} />
 
       <div className="skills-marquee">
         <Marquee duration={32}>

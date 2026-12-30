@@ -15,6 +15,8 @@ export const siteConfig = {
   phoneHref: 'tel:+6285155353305',
   linkedin: 'linkedin.com/in/eeznivx',
   linkedinHref: 'https://linkedin.com/in/eeznivx',
+  github: 'github.com/eeznivx',
+  githubHref: 'https://github.com/eeznivx',
   discord: {
     userId: '216830165823520768',
     username: 'eeznivx',
@@ -30,6 +32,7 @@ export const siteConfig = {
     avatar: '/assets/images/avatar.jpg',
     avatarCutout: '/assets/images/avatar-cutout.png',
     portrait: '/assets/images/about-portrait.jpg',
+    sticker: '/assets/images/about-sticker.png',
     resume: '/assets/images/resume.png',
     resumePdf: '/assets/ramadian-jasdya-resume.pdf',
     workPortrait: '/assets/images/portrait-work.jpg',
@@ -80,6 +83,29 @@ export const siteConfig = {
   about: {
     heading: 'About',
     bio: 'I enjoy solving operational problems with technology. My background spans ERP implementation, infrastructure management, server administration, automation, and customer-facing technical support. Outside work, I build Roblox experiences and online communities, which sharpen my product thinking and creativity.',
+    morph: [
+      {
+        before: 'I implement',
+        after: ',',
+        label: 'Show another part of the work',
+        words: ['ERP', 'infrastructure', 'Roblox'],
+        icons: ['/assets/icons/odoo.png', '/assets/icons/vm.png', ''],
+      },
+      {
+        before: 'build with',
+        after: ', and',
+        label: 'Show another tool',
+        words: ['Odoo', 'Python', 'Lua', 'JavaScript'],
+        icons: ['/assets/icons/odoo.png', '/assets/icons/python.png', '', '/assets/icons/javascript.png'],
+      },
+      {
+        before: 'administer',
+        after: '.',
+        label: 'Show another system',
+        words: ['servers', 'networks', 'Linux'],
+        icons: ['/assets/icons/vm.png', '/assets/icons/network.png', '/assets/icons/linux.png'],
+      },
+    ],
     highlights: [
       {
         quote:
