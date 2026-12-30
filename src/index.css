@@ -261,7 +261,7 @@ iframe {
 
 .hero-title {
   position: absolute;
-  top: 16px;
+  top: 44px;
   left: 16px;
   right: 16px;
   height: 160px;
@@ -1522,6 +1522,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   }
 
   .hero-title {
+    top: 62px;
     height: 88px;
   }
 
@@ -1616,7 +1617,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   }
 
   .hero-title {
-    top: 38px;
+    top: 43px;
     left: 16px;
     right: 16px;
     height: 64px;
