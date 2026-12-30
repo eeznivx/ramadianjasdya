@@ -33,6 +33,7 @@ export const siteConfig = {
     avatarCutout: '/assets/images/avatar-cutout.png',
     portrait: '/assets/images/about-portrait.jpg',
     sticker: '/assets/images/about-sticker.png',
+    wolfe: '/assets/images/wolfe-logo.webp',
     resume: '/assets/images/resume.png',
     resumePdf: '/assets/ramadian-jasdya-resume.pdf',
     workPortrait: '/assets/images/portrait-work.jpg',

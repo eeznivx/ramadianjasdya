@@ -119,6 +119,10 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         <img src={siteConfig.assets.sticker} alt="" width={412} height={472} draggable={false} />
       </Sticker>
 
+      <Sticker id="wolfe" kind="wolfe" x={85} y={52} scale={0.78} rotation={11} label="Wolfe logo">
+        <img src={siteConfig.assets.wolfe} alt="Wolfe logo" width={512} height={512} draggable={false} />
+      </Sticker>
+
       <Sticker id="id" kind="id" x={59} y={14} scale={1} rotation={-4} color="#202125" label="IT Supervisor at PT Rubiyat Indonesia">
         <b>IT Supervisor</b>
         <span>Ramadian Jasdya / PT Rubiyat</span>
