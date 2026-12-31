@@ -115,20 +115,20 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         </defs>
       </svg>
 
-      <Sticker id="photo" kind="photo" x={19} y={19} scale={1} rotation={-6} label={`Portrait of ${siteConfig.name}`}>
+      <Sticker id="photo" kind="photo" x={16} y={17} scale={0.92} rotation={-6} label={`Portrait of ${siteConfig.name}`}>
         <img src={siteConfig.assets.sticker} alt="" width={412} height={472} draggable={false} />
       </Sticker>
 
-      <Sticker id="wolfe" kind="wolfe" x={85} y={52} scale={0.78} rotation={11} label="Wolfe logo">
+      <Sticker id="wolfe" kind="wolfe" x={84} y={48} scale={0.7} rotation={11} label="Wolfe logo">
         <img src={siteConfig.assets.wolfe} alt="Wolfe logo" width={512} height={512} draggable={false} />
       </Sticker>
 
-      <Sticker id="id" kind="id" x={59} y={14} scale={1} rotation={-4} color="#202125" label="IT Supervisor at PT Rubiyat Indonesia">
+      <Sticker id="id" kind="id" x={50} y={12} scale={0.92} rotation={-4} color="#202125" label="IT Supervisor at PT Rubiyat Indonesia">
         <b>IT Supervisor</b>
         <span>Ramadian Jasdya / PT Rubiyat</span>
       </Sticker>
 
-      <Sticker id="heart" kind="heart" x={89} y={9} scale={0.75} rotation={14} color="#fff1f2" label="Heart sticker">
+      <Sticker id="heart" kind="heart" x={88} y={8} scale={0.62} rotation={14} color="#fff1f2" label="Heart sticker">
         <svg className="st-char" viewBox="0 0 98 84" aria-hidden="true">
           <path
             d="M48 80C42 77 3 53 3 27C3 11 13 2 26 2C38 2 45 9 49 17C55 7 64 1 75 3C89 5 97 17 94 32C91 49 72 65 52 79Q50 81 48 80Z"
@@ -141,7 +141,7 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         </svg>
       </Sticker>
 
-      <Sticker id="star" kind="star" x={7} y={42} scale={0.55} rotation={-10} color="#f18721" label="Star sticker">
+      <Sticker id="star" kind="star" x={6} y={38} scale={0.48} rotation={-10} color="#f18721" label="Star sticker">
         <svg className="st-char" viewBox="0 0 100 84" aria-hidden="true">
           <path
             d="M50 1L63 28L94 32L71 53L77 83L50 69L22 83L28 53L6 32L37 28Z"
@@ -157,7 +157,7 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         </svg>
       </Sticker>
 
-      <Sticker id="poster" kind="poster" x={88} y={33} scale={0.86} rotation={8} color="#f21429" label="Odoo implemented from scratch at PT Rubiyat Indonesia">
+      <Sticker id="poster" kind="poster" x={90} y={28} scale={0.74} rotation={8} color="#f21429" label="Odoo implemented from scratch at PT Rubiyat Indonesia">
         <span className="st-fl-top">
           <small>PT Rubiyat</small>
           <b>Odoo</b>
@@ -173,7 +173,7 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         </span>
       </Sticker>
 
-      <Sticker id="word" kind="word" x={42} y={48} scale={0.84} rotation={-6} label="Ramadian">
+      <Sticker id="word" kind="word" x={40} y={46} scale={0.72} rotation={-6} label="Ramadian">
         <svg viewBox="0 0 640 200" aria-hidden="true">
           <text className="st-depth" x="320" y="150">
             Ramadian.
@@ -191,8 +191,8 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         <Sticker
           id="prs"
           kind="free"
-          x={17}
-          y={67}
+          x={15}
+          y={66}
           scale={1}
           rotation={-8}
           color="oklch(0.97 0.12 105)"
@@ -208,7 +208,7 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
       ) : null}
 
       {github ? (
-        <Sticker id="table" kind="table" x={48} y={76} scale={0.9} rotation={4} color="oklch(0.4 0.234 285)" label="Live GitHub totals">
+        <Sticker id="table" kind="table" x={46} y={78} scale={0.82} rotation={4} color="oklch(0.4 0.234 285)" label="Live GitHub totals">
           <span className="st-table-head">
             <span>GitHub</span>
             <span>Total</span>
@@ -228,11 +228,11 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         </Sticker>
       ) : null}
 
-      <Sticker id="pill" kind="pill" x={70} y={62} scale={0.8} rotation={-4} color="oklch(0.26 0.175 265)" label="Odoo and Lua">
+      <Sticker id="pill" kind="pill" x={68} y={60} scale={0.72} rotation={-4} color="oklch(0.26 0.175 265)" label="Odoo and Lua">
         <b>Odoo · Lua</b>
       </Sticker>
 
-      <Sticker id="seal" kind="seal" x={83} y={84} scale={0.95} rotation={12} color="oklch(0.3 0.105 40)" label="Based in North Jakarta">
+      <Sticker id="seal" kind="seal" x={84} y={86} scale={0.82} rotation={12} color="oklch(0.3 0.105 40)" label="Based in North Jakarta">
         <svg className="st-bg st-ring" viewBox="-100 -100 200 200" aria-hidden="true">
           <path id="st-ring-path" d="M0 -76A76 76 0 1 1 -0.1 -76" fill="none" />
           <text>
@@ -247,11 +247,35 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         <b>JKT</b>
       </Sticker>
 
-      <Sticker id="gpa" kind="key" x={24} y={91} scale={0.8} rotation={-7} color="oklch(0.52 0.201 35)" label="S1 Information Technology, GPA 3.75">
+      <Sticker id="gpa" kind="key" x={22} y={90} scale={0.72} rotation={-7} color="oklch(0.52 0.201 35)" label="S1 Information Technology, GPA 3.75">
         <b>3.75</b>
       </Sticker>
 
-      <Sticker id="spark" kind="spark" x={95} y={61} scale={0.5} rotation={20} label="Spark sticker">
+      <Sticker id="cursor" kind="logo" x={73} y={22} scale={0.72} rotation={-8} label="Cursor logo">
+        <img src={siteConfig.assets.cursorLogo} alt="Cursor logo" width={96} height={96} draggable={false} />
+      </Sticker>
+
+      <Sticker id="roblox" kind="logo" x={62} y={32} scale={0.7} rotation={10} label="Roblox logo">
+        <img src={siteConfig.assets.robloxLogo} alt="Roblox logo" width={96} height={96} draggable={false} />
+      </Sticker>
+
+      <Sticker id="pokeball" kind="pokeball" x={8} y={50} scale={0.64} rotation={-12} label="Poké Ball">
+        <img src={siteConfig.assets.pokeball} alt="Poké Ball" width={256} height={256} draggable={false} />
+      </Sticker>
+
+      <Sticker id="vinzee" kind="vinzee" x={33} y={33} scale={0.7} rotation={-7} label="Vinzee wolf">
+        <img src={siteConfig.assets.vinzee} alt="Vinzee wolf" width={420} height={343} draggable={false} />
+      </Sticker>
+
+      <Sticker id="ayr" kind="ayr" x={74} y={68} scale={0.78} rotation={8} label="AYR logo">
+        <img src={siteConfig.assets.ayr} alt="AYR logo" width={270} height={289} draggable={false} />
+      </Sticker>
+
+      <Sticker id="bersocial" kind="bersocial" x={46} y={93} scale={0.72} rotation={-3} label="BERSOCIAL">
+        <img src={siteConfig.assets.bersocial} alt="BERSOCIAL" width={248} height={57} draggable={false} />
+      </Sticker>
+
+      <Sticker id="spark" kind="spark" x={95} y={64} scale={0.42} rotation={20} label="Spark sticker">
         <svg viewBox="-50 -50 100 100" aria-hidden="true">
           <path d="M0 -48C4 -15 15 -4 48 0 15 4 4 15 0 48 -4 15 -15 4 -48 0 -15 -4 -4 -15 0 -48Z" />
         </svg>

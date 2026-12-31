@@ -7,7 +7,7 @@ export type StickerPlacement = {
   z: number
 }
 
-const STORAGE_KEY = 'ramadian-sticker-board'
+const STORAGE_KEY = 'ramadian-sticker-board-v2'
 const PEEL_LIP = 0.5
 
 type Point = { x: number; y: number }
