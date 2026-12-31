@@ -263,11 +263,11 @@ export function AboutStickers({ github }: { github: GithubPublic | null }) {
         <img src={siteConfig.assets.pokeball} alt="Poké Ball" width={256} height={256} draggable={false} />
       </Sticker>
 
-      <Sticker id="vinzee" kind="vinzee" x={33} y={33} scale={0.7} rotation={-7} label="Vinzee wolf">
+      <Sticker id="vinzee" kind="vinzee" x={35} y={34} scale={0.58} rotation={-8} label="Vinzee wolf">
         <img src={siteConfig.assets.vinzee} alt="Vinzee wolf" width={420} height={343} draggable={false} />
       </Sticker>
 
-      <Sticker id="ayr" kind="ayr" x={74} y={68} scale={0.78} rotation={8} label="AYR logo">
+      <Sticker id="ayr" kind="ayr" x={78} y={71} scale={0.7} rotation={8} label="AYR logo">
         <img src={siteConfig.assets.ayr} alt="AYR logo" width={270} height={289} draggable={false} />
       </Sticker>
 
