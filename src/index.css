@@ -812,7 +812,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
 .about-morph {
   max-width: 920px;
-  margin: 36px auto 8px;
+  margin: 18px auto 0;
 }
 
 .about-morph-hello {
@@ -921,7 +921,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   position: relative;
   width: min(760px, 100%);
   aspect-ratio: 1 / 1.02;
-  margin: 12px auto 28px;
+  margin: 2px auto 8px;
   container-type: inline-size;
   user-select: none;
   touch-action: pan-y;
@@ -1080,6 +1080,54 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.st-logo .st-in,
+.st-pokeball .st-in,
+.st-vinzee .st-in,
+.st-ayr .st-in,
+.st-bersocial .st-in {
+  background: none;
+  padding: 0;
+}
+
+.st-logo .st-in {
+  width: 5.4em;
+  padding: 0.55em;
+  background: #fff;
+  border-radius: 1.15em;
+  box-shadow: 0 0 0 0.16em #fff;
+}
+
+.st-pokeball .st-in {
+  width: 5.6em;
+}
+
+.st-vinzee .st-in {
+  width: 8.6em;
+}
+
+.st-ayr .st-in {
+  width: 7.2em;
+}
+
+.st-bersocial .st-in {
+  width: 12.5em;
+}
+
+.st-logo img,
+.st-pokeball img,
+.st-vinzee img,
+.st-ayr img,
+.st-bersocial img {
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.st-logo img {
+  filter: none;
 }
 
 .st-id .st-in {
@@ -1427,9 +1475,9 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
 .github-chart {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   width: min(760px, 100%);
-  margin: 0 auto 72px;
+  margin: 0 auto 36px;
 }
 
 .github-chart h2 {
@@ -1527,8 +1575,8 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
 .about-bio {
   max-width: 963px;
-  margin: 48px 0 100px auto;
-  min-height: 520px;
+  margin: 28px 0 36px auto;
+  min-height: 0;
   font-size: 40px;
   line-height: 52px;
   letter-spacing: -0.8px;
@@ -1549,7 +1597,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   position: relative;
   width: 100%;
   min-height: 604px;
-  margin: 0 0 150px;
+  margin: 0 0 64px;
   display: flex;
   justify-content: center;
 }
@@ -1587,7 +1635,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
-  margin-bottom: 182px;
+  margin-bottom: 72px;
 }
 
 .quote-mark {
@@ -1619,7 +1667,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   display: flex;
   flex-direction: column;
   gap: 48px;
-  margin-bottom: 80px;
+  margin-bottom: 48px;
 }
 
 .timeline-row {
@@ -2058,7 +2106,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 }
 
 .achievements {
-  margin: 0 0 80px;
+  margin: 0 0 36px;
 }
 
 .achievements h2,
@@ -2567,7 +2615,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
   }
 
   .about-morph {
-    margin: 20px 0 4px;
+    margin: 12px 0 0;
   }
 
   .about-morph-heading {
@@ -2577,11 +2625,11 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
   .st-field {
     width: 100%;
-    margin: 8px auto 12px;
+    margin: 2px auto 6px;
   }
 
   .github-chart {
-    margin-bottom: 48px;
+    margin-bottom: 28px;
   }
 
   .github-chart svg {
@@ -2592,8 +2640,8 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
     font-size: 22px;
     line-height: 28.6px;
     letter-spacing: -0.44px;
-    margin: 32px 0 48px;
-    min-height: 280px;
+    margin: 20px 0 28px;
+    min-height: 0;
     max-width: none;
   }
 
@@ -2634,7 +2682,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
   .about-portrait {
     min-height: 0;
-    margin-bottom: 88px;
+    margin-bottom: 48px;
   }
 
   .about-portrait-frame {
@@ -2684,7 +2732,7 @@ html.svg-backdrop .bento-card:not(.card-avatar) {
 
   .testimonials {
     gap: 40px;
-    margin-bottom: 72px;
+    margin-bottom: 40px;
   }
 
   .case-heading h1 {
